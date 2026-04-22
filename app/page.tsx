@@ -159,27 +159,32 @@ export default function Home() {
         </div>
 
         {/* MODAL */}
-        {open && (
-          <div
-            className="fixed inset-0 bg-black/50 flex items-center justify-center"
-            onClick={() => setOpen(false)}
-          >
-            <div
-              className="bg-white dark:bg-gray-800 p-6 rounded-xl w-[300px]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <h2 className="text-lg font-bold mb-2">Modal</h2>
-              <p className="text-sm mb-4">Hello {name || "Guest"}</p>
+{open && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center">
+    
+    {/* Overlay */}
+    <div
+      className="absolute inset-0 bg-black opacity-50"
+      onClick={() => setOpen(false)}
+    />
 
-              <button
-                onClick={() => setOpen(false)}
-                className="w-full bg-red-500 text-white py-2 rounded-lg"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        )}
+    {/* Modal Content */}
+    <div className="relative bg-white dark:bg-gray-800 p-6 rounded-xl w-[300px] shadow-lg z-10">
+      <h2 className="text-lg font-bold mb-2">Modal</h2>
+
+      <p className="text-sm mb-4">
+        Hello {name || "Guest"}
+      </p>
+
+      <button
+        onClick={() => setOpen(false)}
+        className="w-full bg-red-500 text-white py-2 rounded-lg"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+)}
       </div>
     </main>
   );
